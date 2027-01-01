@@ -19,7 +19,7 @@ const fs=require('node:fs'),path=require('node:path')
  const [download]=await Promise.all([p.waitForEvent('download'),p.click('#card')])
  assert.ok(fs.statSync(await download.path()).size>20000)
  await p.setViewportSize({width:375,height:830})
- assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=375))
+ await p.waitForFunction(()=>innerWidth===375&&document.documentElement.scrollWidth<=375)
  if(process.env.PREVIEW)await p.screenshot({path:'../work/labsmall.png'})
  await p.click('#mic')
  await p.waitForFunction(()=>document.querySelector('#serial').textContent.includes('Original'))
@@ -33,3 +33,4 @@ const fs=require('node:fs'),path=require('node:path')
  assert.deepEqual(errors,[]);console.log('WAV import passed')
  }finally{await b.close()}
 })()
+

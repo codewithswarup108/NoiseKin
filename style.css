@@ -5,3 +5,4 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:745px){nav{gap:6px}nav button{white-space:nowrap;font-size:11px;padding:9px 6px}.controls{flex-wrap:nowrap}.controls button{font-size:13px;padding:0 6px;gap:5px}.controls .primary{flex:1.25}#brand{letter-spacing:-1.5px}}
 @media(max-width:360px){#guide{font-size:0}#guide:before{content:"?";font-size:16px}.controls .primary svg{display:none}}
+@media(max-width:480px){#guide{font-size:0;padding:6px}#guide:before{content:"?";font-size:17px}header,nav{gap:3px}.controls button{min-width:0;white-space:normal}.controls .primary svg{display:none}#collection{white-space:normal}#brand{flex-shrink:0}}
