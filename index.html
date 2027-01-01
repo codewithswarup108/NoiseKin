@@ -1,0 +1,360 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoiseKin — Sound creatures</title><meta name="description" content="Hatch a tiny creature from three seconds of sound. Collect, share and fuse specimens in your browser."><style>*{box-sizing:border-box}body{margin:0;background:#f7f5eb;color:#171620;font:16px Arial,sans-serif}main,header{width:min(1200px,92%);margin:auto}header,nav,#brand,.controls,.stageHead,.species,.strip,#tools,#inspect,#options,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}header{height:88px;border-bottom:1px solid #25242c}#brand{font-size:30px;font-weight:950;letter-spacing:-2px;gap:8px;color:inherit;text-decoration:none}button{font:700 15px Arial,sans-serif;cursor:pointer;border:none;padding:12px 18px;color:inherit;background:none;border-radius:50px;transition:.2s}button:hover{background:#0000000e;transform:translateY(-2px)}button:disabled{opacity:.5;cursor:wait}button:focus-visible,canvas:focus-visible{outline:3px solid #8360f7;outline-offset:3px}.outlined,.stage,.strip,dialog{border:1.5px solid #191723}#count{background:#212026;color:white;border-radius:40px;font-size:12px;margin-left:6px;padding:4px 7px}.hero{display:grid;grid-template-columns:.94fr 1.06fr;gap:4%;margin:36px 0 24px}.intro{padding:24px 0 20px 4px;align-self:center}.kicker{font:700 12px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.6px;display:flex;gap:9px;align-items:center}.kicker b{background:#ff592f;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px #ff592f22}h1{font-size:clamp(66px,7.5vw,104px);letter-spacing:-.084em;line-height:.94;margin:25px 0;font-weight:900}h1 i{font-family:Georgia,serif;letter-spacing:-.08em;font-weight:500}h1 span{color:#ff592f}p{line-height:1.5;color:#53515b}.lead{max-width:420px;font-size:20px;letter-spacing:-.4px}.controls,#options{justify-content:start;flex-wrap:wrap}.controls{margin-top:28px}.controls button,.primary{height:56px;padding:0 22px;font-size:16px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#ff5a32;border:1.5px solid #171620;box-shadow:0 4px #171620}.primary:hover{background:#ff7651;box-shadow:0 6px #171620}.primary:active{transform:translateY(3px);box-shadow:none}#msg{font-size:13px;margin:15px 0 27px;min-height:20px}.samples{padding-top:22px;border-top:1px solid #cccac1;max-width:430px}#options{margin-top:12px;gap:7px}#options button{background:#ebe9df;font-size:14px;padding:10px 16px;border:1px solid transparent}#options .chosen{background:#fff;border-color:#171620}.stage{background-color:#d9f59d;background-image:linear-gradient(#242b1310 1px,transparent 1px),linear-gradient(90deg,#242b1310 1px,transparent 1px);background-size:42px 42px;border-radius:30px;display:flex;flex-direction:column;position:relative;overflow:hidden;min-width:0}.stageHead,.species{padding:20px 24px;z-index:1}.stageHead button,.round{border:1.5px solid #171620;background:#fffef5}#scene{flex:1;position:relative;display:grid;place-items:center;min-height:340px}.halo{border:1px dashed #20201345;width:64%;aspect-ratio:1;position:absolute;border-radius:50%;background:#fcffee30;box-shadow:0 0 0 38px #fbffec33}#pet{position:absolute;width:100%;height:115%;object-fit:contain;cursor:grab;touch-action:pan-y}.spark{font-size:49px;position:absolute;top:12%;left:13%;pointer-events:none}.tiny{left:83%;top:61%;font-size:31px}h2,h3{margin:0;letter-spacing:-.06em;font-size:38px}.species p{font-weight:600;margin:3px 0 0;font-size:14px;color:#353932}.round{width:48px;height:48px;font-size:27px;padding:0}.strip{background:#fffef8;padding:18px 24px;border-radius:21px;gap:32px}#inspect{border-radius:10px;flex:1;min-width:0;gap:24px;padding:0}#inspect .kicker{white-space:nowrap}#trace{flex:1;display:flex;gap:3px;height:45px;align-items:center}#trace i{background:#6d51d8;border-radius:5px;flex:1;min-width:1px;transition:height .25s}#tools button{border:1px solid #c6c3bf}#share{background:#1c1b23;color:white}#share:hover{background:#423478}#facts{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin:28px 0 45px}#facts button{text-align:left;padding:10px 0;border-radius:2px}#facts small{display:block;font-size:14px;font-weight:400;color:#64626a;line-height:1.5}.gauge{height:5px;background:#dedbd2;margin:12px 0;border-radius:10px;overflow:hidden}.gauge div{background:#202022;height:100%}footer{border-top:1px solid #cccac1;padding:24px 0 34px;font-size:13px;flex-wrap:wrap}footer b{font-size:19px;letter-spacing:-1px}dialog{padding:32px;width:min(500px,94%);max-height:87dvh;border-radius:24px;background:#faf8ef;color:inherit;box-shadow:0 15px 0 #15152120}dialog::backdrop{background:#1313228c;backdrop-filter:blur(5px)}dialog h2{font-size:33px;margin:12px 0}dialog li{margin:12px 0;line-height:1.5}.close{float:right;font-size:24px;padding:4px 12px}.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.shelf article{border:1px solid #c4c3b8;border-radius:16px;text-align:center;background:#eeeee4}.shelf button{border-radius:14px;width:100%}.shelf canvas{display:block;width:100%}.shelf small{display:block;font-weight:400;margin-top:5px}#link{width:100%;font-size:14px;padding:14px;border-radius:12px;border:1px solid;margin-bottom:15px}.recording .stage{background-color:#ffc3a7}.recording #mic{background:#202028;color:white}.recording #trace i{background:#ff592f}.error{color:#ac281a}
+@media(max-width:950px){.hero{gap:2%}.controls button{padding:0 14px;font-size:14px}.intro{padding:8px 0}h1{font-size:7.8vw}.lead{font-size:17px}.strip{gap:14px;padding:15px}#trace{gap:1px}#options button{padding:10px 12px}#tools{gap:6px}}
+@media(max-width:745px){header{height:68px}#brand{font-size:23px;gap:4px}#brand svg{width:32px}nav{gap:3px}nav button{font-size:12px;padding:9px}#count{margin:0;padding:3px 5px}.hero{display:flex;flex-direction:column;gap:14px;margin:20px 0 14px}.intro{display:contents}.intro>.kicker{display:none}h1{font-size:10.4vw;line-height:1;margin:0}h1 br{display:none}h1 br:after{content:" "}.lead{margin:-6px 0 0;font-size:15px;max-width:95%}.stage{order:2;border-radius:20px}.controls{order:3;margin:0;gap:9px}.controls button{flex:1;white-space:nowrap;height:49px;padding:0 9px}#msg{order:4;margin:0;text-align:center;font-size:12px}.samples{order:5;padding:0;border:0}.samples>.kicker{display:none}#options{margin:0;gap:5px}#options button{font-size:13px;flex:1;padding:10px 6px}.stageHead,.species{padding:12px 16px}.stageHead button{padding:8px 12px}#scene{min-height:clamp(226px,60vw,330px)}.species h2{font-size:29px}.species p{font-size:12px}.kicker{font-size:10px}.strip{flex-direction:column;gap:12px}#inspect,#tools{width:100%}#tools button{flex:1;font-size:13px;padding:10px 2px}#facts{grid-template-columns:1fr 1fr;gap:10px 18px;margin:16px 0 20px}footer{flex-direction:column;gap:5px}dialog{padding:20px}.round{width:40px;height:40px}.spark{font-size:30px}}
+@media(max-width:355px){nav button{padding:6px;font-size:11px}#brand{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:745px){nav{gap:6px}nav button{white-space:nowrap;font-size:11px;padding:9px 6px}.controls{flex-wrap:nowrap}.controls button{font-size:13px;padding:0 6px;gap:5px}.controls .primary{flex:1.25}#brand{letter-spacing:-1.5px}}
+@media(max-width:360px){#guide{font-size:0}#guide:before{content:"?";font-size:16px}.controls .primary svg{display:none}}
+</style></head>
+<body>
+<header><a href="./" id="brand" aria-label="NoiseKin home"><svg width="46" height="43" viewBox="0 0 46 43"><path d="M6 15L1 3l15 5 7-8 7 8 15-5-5 13 6 12-9 3-3 11-11-6-11 6-3-11-9-3Z" fill="#ff592f"/><ellipse cx="17" cy="21" rx="7" ry="9" fill="white"/><ellipse cx="30" cy="21" rx="7" ry="9" fill="white"/><circle cx="19" cy="22" r="4"/><circle cx="32" cy="22" r="4"/></svg>NoiseKin</a>
+<nav><button id="guide">How it works</button><button class="outlined" id="collection">Field guide <span id="count">0</span></button></nav></header>
+<main><div class="hero">
+<section class="intro">
+<div class="kicker"><b></b> Sound lab　/　01</div>
+<h1>Make a <br>little <i>noise<span>.</span></i></h1>
+<p class="lead">Give us three seconds of sound. Get a tiny creature with a face, a name and a personality.</p>
+<div class="controls"><button class="primary" id="mic"><svg width="21" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M4 11a8 8 0 0 0 16 0M12 19v3M8 22h8"/></svg><span id="micLabel">Record sound</span></button><button id="browse" class="outlined">Import audio ↗</button><input id="file" type="file" accept="audio/*" hidden></div>
+<p id="msg" role="status">Audio stays on this device. No sign-in needed.</p>
+<div class="samples"><div class="kicker">Or try a sample</div><div id="options"></div></div>
+</section>
+<section class="stage" id="stage" aria-label="Creature preview">
+<div class="stageHead"><span class="kicker" id="serial"></span><button id="save">♡ Save</button></div>
+<div id="scene"><div class="halo"></div><canvas id="pet" width="1000" height="880" tabindex="0" role="button" aria-label="Pet your creature"></canvas><span class="spark">✦</span><span class="spark tiny">✦</span></div>
+<div class="species"><div><h2 id="species"></h2><p id="kind"></p></div><button class="round" id="genes" aria-label="Explore sound traits" title="Explore sound traits">↗</button></div>
+</section></div>
+<section class="strip"><button id="inspect"><span class="kicker">Sound DNA</span><span id="trace"></span></button><div id="tools"><button id="cross">⨝　Fuse</button><button id="card">↓　Card</button><button id="share">Share ↗</button></div></section>
+<section id="facts"></section>
+<footer><b>NoiseKin</b> <span>2x Hackathon Winner - Swarup Holkar</span> <span>Team CodeWithSwarup</span></footer></main>
+<dialog id="modal"><button class="close" aria-label="Close" onclick="modal.close()">×</button><div id="inside"></div></dialog>
+<script>// NoiseKin sound phenotype v1. All processing happens on this device.
+(function(root){
+function rng(seed){
+ let n=seed>>>0
+ return ()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296}
+}
+const clamp=x=>Math.max(0,Math.min(1,x))
+function analyze(samples,rate){
+ if(!rate||samples.length<rate*.12)throw Error('Choose a longer sound (at least 0.12 seconds).')
+ const rms=[], waveform=new Array(48).fill(0)
+ const len=Math.min(samples.length,Math.round(rate*3)), hop=Math.floor(rate*.025)
+ let max=0,total=0,diff=0,cross=0,peaks=0
+ for(let start=0;start<len;start+=hop){
+  let e=0,delta=0,z=0,stop=Math.min(start+hop,len)
+  for(let i=start;i<stop;i++){
+   const x=samples[i],prev=samples[i-1]||0
+   e+=x*x;delta+=(x-prev)**2
+   if((prev<0)!==(x<0))z++
+  }
+  const v=Math.sqrt(e/(stop-start))
+  max=Math.max(max,v);rms.push(v)
+  total+=e;diff+=delta;cross+=z*v
+ }
+ if(max<.002||!Number.isFinite(max))throw Error('Too quiet to hatch. Try a closer tap, hum or clap.')
+ let last=-6
+ rms.forEach((e,i)=>{
+  if(e>max*.16&&e>(rms[i-1]||0)*1.6&&i-last>=4){peaks++;last=i}
+  const j=Math.floor(i*48/rms.length)
+  waveform[j]=Math.max(waveform[j],Math.round(99*Math.sqrt(e/max)))
+ })
+ const sum=rms.reduce((a,b)=>a+b,0)
+ // Continuous energy, onset density, weighted crossings and normalized sample differences.
+ const traits=[sum/rms.length/max,peaks/(len/rate*4),Math.sqrt(cross/sum/hop*rate/6500),Math.sqrt(diff/total)*rate/34000].map(x=>Math.round(clamp(x)*99))
+ return [...traits,...waveform]
+}
+function hash(d){return d.reduce((n,v)=>Math.imul(n^v,16777619)>>>0,2166136261)}
+function encode(d){if(!Array.isArray(d)||d.length!==52||d.some(x=>!Number.isInteger(x)||x<0||x>99))throw Error('Invalid specimen');return d.map(x=>String(x).padStart(2,'0')).join('')}
+function decode(s){if(!/^[0-9]{104}$/.test(s))throw Error('Invalid specimen link');return s.match(/../g).map(Number)}
+function fuse(a,b){
+ if(encode(a)===encode(b))throw Error('Choose two different creatures.')
+ if(encode(a)>encode(b))[a,b]=[b,a]
+ const r=rng(hash(a)^hash(b))
+ return a.map((v,i)=>i<4?(i%2?b[i]:v):Math.round((r()<.5?2*v+b[i]:2*b[i]+v)/3))
+}
+function example(k){
+ const r=rng(372+k),sr=24000
+ let phase=0,last=0
+ const samples=Float32Array.from({length:3*sr},(_,i)=>{
+  const t=i/sr,n=r()*2-1
+  if(k===0){phase+=2*Math.PI*(192+24*Math.sin(12*t))/sr;return (.38+.13*Math.sin(t*8))*(Math.sin(phase)+.18*Math.sin(phase*3))}
+  if(k===1)return n*Math.exp(-35*(t%.36))
+  if(k===2){last=.85*last+.15*n;return last*(.6+.35*Math.cos(t*5))}
+  phase+=2*Math.PI*(1500+1700*(t%.55))/sr
+  return Math.sin(phase)*Math.exp(-9*(t%.55))*.6
+ })
+ return analyze(samples,sr)
+}
+root.Kin={rng,analyze,hash,encode,decode,fuse,example}
+})(globalThis)
+
+
+;
+const {hash,rng,example,encode,decode,analyze,fuse}=Kin
+const TAU=Math.PI*2
+function identity(d){
+ const h=hash(d),r=rng(h)
+ const pick=a=>a[Math.floor(r()*a.length)]
+ const name=pick(['Pip','Roo','Bum','Plo','Zig','Whif','Moo','Foo','Wom','Nib','Fiz','Bo','Yip','Blu'])+pick(['ble','puff','bop','no','wick','bo','bit','zu','pip','nix','let','lo','boo','mple'])
+ const hue=[264,15,163,313,211,40,345,225][(h%8+6)%8]
+ return {name,hue,id:String(h%100000).padStart(5,'0'),kind:d[1]>60?'Rattle imp':d[2]>65?'Sky squeaker':d[0]>50?'Cloud grazer':'Echo sprite'}
+}
+function oval(c,x,y,w,h,color,angle=0){
+ c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,angle,0,TAU);c.fill()
+}
+function line(c,path,color,width){
+ c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.stroke(path)
+}
+// Project a seeded coat from back to front onto a curved body.
+// The offscreen texture is reused while eyes, legs and antennae move.
+function coat(d){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=840
+ const c=canvas.getContext('2d'),r=rng(hash(d)),{hue}=identity(d)
+ c.scale(2,2);c.translate(210,210)
+ const width=110+d[0]*.41,height=124-d[1]*.27
+ const lobes=3+Math.round(d[1]/21),bias=r()*TAU
+ const shade=(l,h=0)=>'hsl('+(hue+h)+' 85% '+l+'%)'
+ oval(c,0,0,width*.86,height*.86,shade(27))
+ const count=18600
+ for(let i=0;i<count;i++){
+  const a=r()*TAU,z=i/count,R=Math.sqrt(1-z*z)
+  const wobble=1+(0.053+d[1]*.001)*Math.cos(lobes*a+bias)+.02*Math.cos(9*a)
+  const u=Math.cos(a),v=Math.sin(a),x=width*R*u*wobble,y=height*R*v*wobble
+  const len=(9+r()*18+d[3]*.17)*(1.08-z*.58)
+  const bend=Math.sin(a*8+z*10)*.35+(.5-r())*.85
+  const dx=len*(u*R-v*bend+.12),dy=len*(v*R+u*bend+.36)
+  const light=(-u*.36-v*.74)*R+.52*z
+  const l=Math.max(14,Math.min(90,41+light*34+(r()-.5)*29))
+  const p=new Path2D()
+  p.moveTo(x,y);p.quadraticCurveTo(x+dx*.65+3,y+dy*.38,x+dx,y+dy)
+  line(c,p,shade(l,(r()-.5)*22+v*8),r()*1.7+.5)
+ }
+ return canvas
+}
+function paint(c,d,skin,t,px=0,py=0,jump=0){
+ const {hue}=identity(d),ink='#19152a',tint='hsl('+hue+' 85% 54%)'
+ const bob=Math.sin(t*(1.8+d[1]/42))*5-jump*38
+ c.save();c.translate(250,231)
+ oval(c,0,174,117-jump*20,12,'#27223c18')
+ oval(c,0,173,76,7,'#27223c22')
+ c.translate(0,bob)
+ const arms=105+d[0]*.41
+ for(const s of [-1,1]){
+  const leg=new Path2D();leg.moveTo(s*48,80);leg.lineTo(s*48,159-bob*.5)
+  line(c,leg,ink,13)
+  oval(c,s*57,163-bob*.5,22,12,ink,s*.13)
+  const hand=new Path2D();hand.moveTo(s*(arms-22),0)
+  const end=60+Math.sin(t*3+s)*12-jump*115
+  hand.quadraticCurveTo(s*(arms+50),0,s*(arms+56),end)
+  line(c,hand,ink,8);oval(c,s*(arms+56),end,11,14,ink)
+  const a=new Path2D(),x=62*s+Math.sin(t*2+s)*12,y=-157-d[2]*.39
+  a.moveTo(32*s,-78);a.quadraticCurveTo(29*s,-159,x,y)
+  line(c,a,ink,6);oval(c,x,y,15,15,ink);oval(c,x,y,12,12,'#ff724c');oval(c,x-4,y-4,4,4,'#fff1d8')
+ }
+ c.drawImage(skin,-210,-210,420,420)
+ c.translate(px*8,py*6)
+ const blink=Math.sin(t*1.66)>.987&&!jump
+ const eyes=d[1]>60?3:d[0]<30?1:2
+ for(let i=0;i<eyes;i++){
+  const x=(i-(eyes-1)/2)*(eyes===3?56:73),y=-9-(eyes===3&&i===1?22:0),w=eyes===3?29:eyes===1?52:38
+  oval(c,x,y+4,w+3,w*1.17,'#170e383d')
+  oval(c,x,y,w+2,w*1.16,ink)
+  oval(c,x,y,w,w*1.16-2,'#fffff4')
+  if(blink){oval(c,x,y,w+1,w*1.16,tint);oval(c,x,y,w*.8,2,ink);continue}
+  const X=x+px*10-x*.09+2,Y=y+py*10+4
+  oval(c,X,Y,w*.58,w*.78,'#141125')
+  oval(c,X-w*.18,Y-w*.35,w*.17,w*.2,'white')
+  oval(c,X+w*.24,Y+w*.1,w*.075,w*.08,'white')
+ }
+ for(const s of [-1,1])oval(c,82*s,33,16,7,'#ff909e',s*-.17)
+ if(jump>.1){oval(c,0,54,14,19,ink);oval(c,0,63,9,6,'#fc7c90')}
+ else{const mouth=new Path2D();mouth.moveTo(-15,44);mouth.quadraticCurveTo(0,63,15,44);line(c,mouth,ink,5)}
+ c.restore()
+}
+function portrait(d,width=500){
+ const out=document.createElement('canvas');out.width=width;out.height=Math.round(width*.88)
+ const c=out.getContext('2d');c.scale(width/500,width/500);paint(c,d,coat(d),0)
+ return out
+}
+
+;
+const $=id=>document.getElementById(id),c=$('pet').getContext('2d')
+let d,texture,source,list=[],x=0,y=0,jump=-1000,working=false,rec
+const samples=['Hum','Clap','Rain','Chirp']
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+try{list=JSON.parse(localStorage.noisekin||'[]').slice(0,24).map(decode)}catch{}
+const same=(a,b)=>encode(a)===encode(b)
+function msg(s,error=false){$('msg').textContent=s;$('msg').className=error?'error':''}
+function refresh(){
+ $('count').textContent=list.length
+ $('save').textContent=list.some(a=>same(a,d))?'♥ Saved':'♡ Save'
+}
+function persist(){
+ try{localStorage.noisekin=JSON.stringify(list.map(encode))}catch{msg('Storage blocked. Saves last for this tab only.',true)}
+ refresh()
+}
+function bars(w){$('trace').innerHTML=w.map(v=>'<i style="height:'+Math.max(6,v)+'%"></i>').join('')}
+function hatch(a,label,note='Audio stays on this device. No sign-in needed.'){
+ const p=identity(a)
+ d=a;texture=coat(a);source=label
+ $('serial').textContent='No. '+p.id+' / '+label
+ $('species').textContent=p.name
+ $('kind').textContent=p.kind+' · '+(d[1]>60?'Restless':d[0]>55?'Easygoing':'Curious')
+ Array.from($('options').children).forEach((b,i)=>b.classList.toggle('chosen',label===samples[i]))
+ bars(d.slice(4))
+ $('facts').innerHTML=['Sustain','Onsets','Brightness','Roughness'].map((s,i)=>`<button onclick="explain()">${s}　${d[i]}<div class="gauge"><div style="width:${d[i]}%"></div></div><small>${['Body width','Eyes & bounce','Antenna length','Fur length'][i]}</small></button>`).join('')
+ refresh();msg(note)
+ if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
+function draw(now){
+ const amount=Math.sin(Math.min(1,(now-jump)/580)*Math.PI)
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,500,440)
+ paint(c,d,texture,reduced?0:now/1000,x,y,reduced?0:amount)
+ requestAnimationFrame(draw)
+}
+$('pet').onpointermove=e=>{
+ const rect=e.target.getBoundingClientRect()
+ x=(e.clientX-rect.left)/rect.width*2-1;y=(e.clientY-rect.top)/rect.height*2-1
+}
+$('pet').onpointerleave=()=>{x=0;y=0}
+$('pet').onclick=()=>{jump=performance.now();if(reduced)explain()}
+$('pet').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('pet').click()}}
+function panel(title,body){
+ $('inside').innerHTML='<div class="kicker">NoiseKin / Lab notes</div><h2>'+title+'</h2>'+body
+ if(!$('modal').open)$('modal').showModal()
+ $('modal').scrollTop=0
+}
+function explain(){
+ panel('Why this creature?',`<p>Scores range from 0 to 99. Sound measurements shape imaginary traits.</p>
+ <ul><li><b>Sustain · ${d[0]}</b> — Average loudness relative to the peak gives the body its width.</li>
+ <li><b>Onsets · ${d[1]}</b> — Rapid bursts give quicker movement. Over 60 gives three eyes. Otherwise low sustain gives one eye and steady sounds get two.</li>
+ <li><b>Brightness · ${d[2]}</b> — Frequent changes of sign in the waveform grow taller antennae.</li>
+ <li><b>Roughness · ${d[3]}</b> — Larger changes between adjacent samples grow longer fur.</li></ul>
+ <p>All four numbers and 48 loudness values determine the color and name. The personality is fictional.</p>`)
+}
+$('genes').onclick=$('inspect').onclick=explain
+$('guide').onclick=()=>panel('Three seconds to life.',`<ol><li>Record a sound, import a clip or pick a synthetic sample. Try a hum, then a clap.</li><li>Tap the creature to make it hop. Select Sound DNA to see how each trait works.</li><li>Save a favorite, hatch another and choose Fuse. Share a link with a friend to combine yours on their device.</li></ol><p>Raw audio stays on this device. Shared links contain derived measurements. Your guide holds up to 24 creatures in this browser.</p>`)
+$('save').onclick=()=>{
+ if(list.some(a=>same(a,d)))return shelf()
+ if(list.length>=24)return msg('Field guide full. Remove a specimen first.',true)
+ list.unshift(d);persist()
+}
+function shelf(mix=false){
+ const choices=mix?[...list,...samples.map((_,i)=>example(i))].filter((a,i,all)=>!same(a,d)&&all.findIndex(b=>same(a,b))===i):list
+ panel(mix?'Fuse with '+identity(d).name:'Your field guide',`<p>${mix?'Choose a saved creature or sample. A hybrid inherits two traits from each parent and blends their loudness patterns.':'Saved in this browser · '+list.length+' / 24'}</p><div id="shelf" class="shelf"></div>`)
+ if(!choices.length)$('inside').insertAdjacentHTML('beforeend','<p>Your guide is empty. Tap Save on a creature to keep it here.</p>')
+ choices.forEach((a,i)=>{
+  const item=document.createElement('article'),p=identity(a)
+  item.innerHTML=`<button><b>${p.name}</b><small>${p.kind} · ${p.id}</small></button>`
+  const choose=item.firstChild;choose.prepend(portrait(a,250))
+  choose.onclick=()=>{
+   $('modal').close()
+   if(mix)hatch(fuse(d,a),'Hybrid',identity(d).name+' × '+p.name+' · New hybrid hatched!')
+   else hatch(a,'Saved')
+  }
+  if(!mix){
+   const remove=document.createElement('button');remove.textContent='Remove'
+   remove.onclick=()=>{list.splice(i,1);persist();shelf()}
+   item.append(remove)
+  }
+  $('shelf').append(item)
+ })
+}
+$('collection').onclick=()=>shelf()
+$('cross').onclick=()=>shelf(true)
+
+$('share').onclick=()=>{
+ const base=location.protocol==='file:'?'':location.origin+location.pathname
+ const code=base+'#kin='+encode(d)
+ panel('Send '+identity(d).name,`<p>${base?'Share the link with a friend to fuse your creatures.':'Offline mode. Paste this code into another NoiseKin lab.'} Only sound traits and the loudness pattern are included.</p><input id="link" readonly aria-label="Specimen link" value="${code}"><button class="primary" id="copy">Copy ${base?'link':'code'}</button><button id="receive">Load a code</button>`)
+ $('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(code);$('copy').textContent='Copied!'}catch{$('link').select();$('copy').textContent='Copy selected text'}
+ }
+ $('receive').onclick=()=>{
+  panel('Meet a visitor','<p>Paste a NoiseKin link or specimen code below.</p><input id="link" aria-label="Specimen code"><button id="load" class="primary">Hatch visitor</button><p id="issue"></p>')
+  $('load').onclick=()=>{try{const a=decode($('link').value.trim().split('#kin=').pop());$('modal').close();hatch(a,'Visitor')}catch{$('issue').textContent='Invalid code. Try copying the full link.'}}
+ }
+}
+$('card').onclick=()=>{
+ const a=document.createElement('canvas');a.width=1080;a.height=1350
+ const g=a.getContext('2d'),p=identity(d)
+ g.fillStyle='#d9f59d';g.fillRect(0,0,1080,1350)
+ g.strokeStyle='#1112';for(let i=0;i<1350;i+=60){g.strokeRect(i,0,1,1350);g.strokeRect(0,i,1080,1)}
+ g.fillStyle='#171620';g.font='900 66px Arial';g.fillText('NoiseKin',58,106)
+ g.font='bold 32px monospace';g.fillText('NO. '+p.id,820,97)
+ g.drawImage(portrait(d,1000),40,100)
+ g.fillStyle='#171620';g.fillRect(0,980,1080,370);g.fillStyle='#f7f5eb'
+ g.font='900 102px Arial';g.fillText(p.name,55,1102)
+ g.font='38px Arial';g.fillText(p.kind+'   /   '+source,60,1168)
+ g.font='bold 27px monospace';['SUSTAIN','ONSETS','BRIGHTNESS','ROUGHNESS'].forEach((s,i)=>g.fillText(s+' '+d[i],60+i*250,1282))
+ const link=document.createElement('a');link.href=a.toDataURL();link.download=p.name+'-NoiseKin.png';link.click()
+}
+function busy(flag){
+ working=flag
+ for(const b of document.querySelectorAll('button'))b.disabled=flag
+ if(!flag){document.body.classList.remove('recording');$('micLabel').textContent='Record sound';bars(d.slice(4))}
+}
+async function readClip(blob){
+ if(blob.size>12000000)throw Error('Choose an audio file under 12 MB.')
+ const ctx=new AudioContext()
+ try{
+  const data=await ctx.decodeAudioData(await blob.arrayBuffer())
+  hatch(analyze(data.getChannelData(0),data.sampleRate),'Original','Hatched locally. Tap the creature to say hello.')
+ }finally{await ctx.close()}
+}
+$('browse').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ busy(true);msg('Measuring the first three seconds…')
+ try{await readClip(file)}catch(err){msg(err.message||'Try a WAV or MP3 clip.',true)}finally{e.target.value='';busy(false)}
+}
+$('mic').onclick=async()=>{
+ if(working){if(rec?.state==='recording')rec.stop();return}
+ let stream,timer,meter,ctx
+ busy(true);msg('Allow microphone access to begin.')
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Open over HTTPS or use Import audio.')
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+  const parts=[];rec=new MediaRecorder(stream)
+  ctx=new AudioContext();const analyser=ctx.createAnalyser()
+  ctx.createMediaStreamSource(stream).connect(analyser)
+  const frame=new Float32Array(analyser.fftSize),levels=Array(48).fill(0)
+  const ready=new Promise((resolve,reject)=>{
+   rec.ondataavailable=e=>parts.push(e.data)
+   rec.onstop=()=>resolve(new Blob(parts,{type:rec.mimeType}))
+   rec.onerror=()=>reject(Error('Recording interrupted. Try a short audio file.'))
+  })
+  rec.start();const start=performance.now()
+  $('mic').disabled=false;document.body.classList.add('recording')
+  msg('Listening now. Clap, hum or crinkle some paper!')
+  $('micLabel').textContent='Stop · 3.0s'
+  meter=setInterval(()=>{
+   analyser.getFloatTimeDomainData(frame)
+   levels.shift();levels.push(Math.min(99,Math.sqrt(frame.reduce((n,v)=>n+v*v,0)/frame.length)*800))
+   bars(levels)
+   $('micLabel').textContent='Stop · '+Math.max(0,3-(performance.now()-start)/1000).toFixed(1)+'s'
+  },60)
+  timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},3000)
+  const audio=await ready
+  stream.getTracks().forEach(t=>t.stop());clearInterval(meter);$('mic').disabled=true
+  msg('Growing fur…');await readClip(audio)
+ }catch(e){msg(e.name==='NotAllowedError'?'Microphone blocked. Try importing audio or choosing a sample.':e.message,true)}
+ finally{
+  clearTimeout(timer);clearInterval(meter);stream?.getTracks().forEach(t=>t.stop());ctx?.close();rec=null;busy(false)
+ }
+}
+samples.forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name
+ b.onclick=()=>hatch(example(i),name,'Synthetic '+name.toLowerCase()+' sample · Tap the creature to make it hop.')
+ $('options').append(b)
+})
+function boot(){
+ if(location.hash.startsWith('#kin=')){
+  try{hatch(decode(location.hash.slice(5)),'Visitor','A visitor arrived! Save it or fuse it with another sound.');return}
+  catch{hatch(example(0),'Hum','Invalid link. Showing the hum sample.');return}
+ }
+ hatch(example(0),'Hum')
+}
+window.addEventListener('hashchange',boot);boot();requestAnimationFrame(draw)
+</script></body></html>
+
