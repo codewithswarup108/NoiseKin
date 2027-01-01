@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoiseKin — Sound creatures</title><meta name="description" content="Hatch a tiny creature from three seconds of sound. Collect, share and fuse specimens in your browser."><style>/*css*/</style></head>
+<body>
+<header><a href="./" id="brand" aria-label="NoiseKin home"><svg width="46" height="43" viewBox="0 0 46 43"><path d="M6 15L1 3l15 5 7-8 7 8 15-5-5 13 6 12-9 3-3 11-11-6-11 6-3-11-9-3Z" fill="#ff592f"/><ellipse cx="17" cy="21" rx="7" ry="9" fill="white"/><ellipse cx="30" cy="21" rx="7" ry="9" fill="white"/><circle cx="19" cy="22" r="4"/><circle cx="32" cy="22" r="4"/></svg>NoiseKin</a>
+<nav><button id="guide">How it works</button><button class="outlined" id="collection">Field guide <span id="count">0</span></button></nav></header>
+<main><div class="hero">
+<section class="intro">
+<div class="kicker"><b></b> Sound lab　/　01</div>
+<h1>Make a <br>little <i>noise<span>.</span></i></h1>
+<p class="lead">Give us three seconds of sound. Get a tiny creature with a face, a name and a personality.</p>
+<div class="controls"><button class="primary" id="mic"><svg width="21" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M4 11a8 8 0 0 0 16 0M12 19v3M8 22h8"/></svg><span id="micLabel">Record sound</span></button><button id="browse" class="outlined">Import audio ↗</button><input id="file" type="file" accept="audio/*" hidden></div>
+<p id="msg" role="status">Audio stays on this device. No sign-in needed.</p>
+<div class="samples"><div class="kicker">Or try a sample</div><div id="options"></div></div>
+</section>
+<section class="stage" id="stage" aria-label="Creature preview">
+<div class="stageHead"><span class="kicker" id="serial"></span><button id="save">♡ Save</button></div>
+<div id="scene"><div class="halo"></div><canvas id="pet" width="1000" height="880" tabindex="0" role="button" aria-label="Pet your creature"></canvas><span class="spark">✦</span><span class="spark tiny">✦</span></div>
+<div class="species"><div><h2 id="species"></h2><p id="kind"></p></div><button class="round" id="genes" aria-label="Explore sound traits" title="Explore sound traits">↗</button></div>
+</section></div>
+<section class="strip"><button id="inspect"><span class="kicker">Sound DNA</span><span id="trace"></span></button><div id="tools"><button id="cross">⨝　Fuse</button><button id="card">↓　Card</button><button id="share">Share ↗</button></div></section>
+<section id="facts"></section>
+<footer><b>NoiseKin</b> <span>2x Hackathon Winner - Swarup Holkar</span> <span>Team CodeWithSwarup</span></footer></main>
+<dialog id="modal"><button class="close" aria-label="Close" onclick="modal.close()">×</button><div id="inside"></div></dialog>
+<script>/*app*/</script></body></html>
+
